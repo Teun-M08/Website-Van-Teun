@@ -1,3 +1,47 @@
+7-12-2026
+lang=en bij de album covers en kijken hoe het per woord gaat ipv per letter
+
+4-12-2026
+Grid-auto-rows:5vw; bijvoorbeeld zorgt dat dingen mee schalen met de breedte van het scherm als die veranderd maar niet de hoogte. 5vh schaalt mee met de hoogte en niet de breedte. 5em schaalt met met beide mee.
+
+2-12-2026
+Deceptive design, beperkingen en responsive grid
+--
+
+30-11-2026
+Formulier
+--
+We moesten via een website een formulier in onze code zetten. Dit heb ik gedaan en met behulp van Justus heb ik via JavaScript het formulier boven de random website knop gezet.
+
+![Formulier_toevoegen](readme-images/Code_formulier.png)
+
+Ook moesten we meerdere cookie pop-ups analyseren. We kwamen op meerdere conclusies.
+
+- Het vinden van hoelang dingen bewaard blijven was best lastig (bijvoorbeeld bij de volkskrant kon je het pas vinden wanneer je ging kijken bij elke partner apart).
+- De partners zijn niet alleen Nederlands maar bijvoorbeeld zelfs Canadees.
+- De "makkelijke" route met de gekleurde knop is het voordeligst voor de website en het minst voordelig voor jou. Ze mogen dan heel veel gegevens doorsturen naar partners met advertenties als doeleinde (en dat zijn heel veel partners als je naar de partners lijst kijkt).
+
+Checkout:
+
+- Wat zijn landmark role elements? Dit zijn elementen die de webpagina opdelen. Bijvoorbeeld de footer of een article.
+- Wat zijn heading elements en hoe nest je ze? Heading elementen zijn verschillende grootten van kopjes. H1 is de grootste en H6 de kleinste. H1 mag maar 1x voorkomen. De heading elementen lopen steeds af. Dat betekend dat een H3 alleen aanwezig mag zijn op de website als er ook een H2 aanwezig is. Ook mag je geen heading levels overslaan.
+- Ik klik op alleen essentiële cookies toestaan (omdat alles afwijzen kan zorgen dat de website niet werkt) als die optie er is. Als die optie er niet is en ik moet handmatig dingen aanpassen sla ik dat over en klik ik gewoon op alles toestaan. Ik wil in 1 click voorbij de cookies pagina komen.
+
+27-11-2026
+Evaluatie en feedback
+--
+We moesten eerst onze zelfevaluatie invullen. Die zet ik hieronder neer als foto:
+
+![Zelfevaluatie](readme-images/Zelfevaluatie_sprint1.jpg)
+
+Daarna had ik het gesprek met Vasilis. Het was een erg positief effect. Ik vertelde dat ik tot mijn verbazing heel goed bij blijf in dit blok (wat vaak mijn zwakke kant is), terwijl de werkdruk veel hoger ligt. Ik was goed opweg en mijn werk zag er goed uit tot nu toe. Het schetsen gaat ook erg goed. De feedback die ik gekregen heb waren meer tips die die handig zijn voor code. Zo kan ik mijn margin in een line doen ipv 4 en is het handiger om in de media query gebruik te maken van max-width (hoeft niet perse, maar werkt vaak beter). Ook het gebruik van rem ipv em werd aangeraden voor het scalen van elementen. Als laatst moest ik nog even de juiste link neerzetten in mujn GitHub repository.
+
+We moesten ook nog een retrospect invullen. Hier zijn mijn bladen:
+
+![Retrospect1](readme-images/Tekening_vogels.jpg)
+![Retrospect2](readme-images//Tekening_piek_dal.jpg)
+![Retrospect3](readme-images/Tekening_metafoor.jpg)
+
 26-11-2026
 Coderen
 --

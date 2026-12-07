@@ -9,6 +9,27 @@
   font-style: normal;
 }
 
+@font-face {
+  font-family: "Manjari_regular";
+  src: url(../fonts/Manjari-Regular.ttf);
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Manjari_bold";
+  src: url(../fonts/Manjari-Bold.ttf);
+  font-weight: 700;
+  font-style: bold;
+}
+
+@font-face {
+  font-family: "Manjari_thin";
+  src: url(../fonts/Manjari-Thin.ttf);
+  font-weight: 100;
+  font-style: thin;
+}
+
 /**************************
 * MARK: Custom properties
 **************************/
@@ -19,15 +40,34 @@ html {
     --zwart: black;
     --grijs: gray;
     --wit: white;
+    --donkergrijs: rgb(48, 48, 48);
   }
   @media (prefers-color-scheme: light) {
-    --zwart: #1d2336;
+    --zwart: grey;
     --grijs: white;
     --wit: white;
+    --donkergrijs: white;
   }
+  --bg-invalid: lightpink;
+  --bg-valid: yellow;
+  --highlight-valid: green;
+  --highlight-invalid: deeppink;
   /* kleur varianten aanduiden voor zowel light als dark mode */
 }
+html:has([value="light-theme"]:checked) {
+  color-scheme: light;
+  --zwart: grey;
+  --grijs: white;
+  --wit: white;
+  --donkergrijs: white;
+}
 
+html:has([value="dark-theme"]:checked) {
+  color-scheme: dark;
+  --zwart: black;
+  --grijs: gray;
+  --wit: white;
+}
 /**************************
 * MARK: Algemene Styling
 **************************/
@@ -43,21 +83,20 @@ img {
 }
 
 body {
-  background-image: radial-gradient(
-    farthest-corner at 50% 100%,
-    /* Licht vestigd aandacht op de doos met albums */ var(--grijs),
-    var(--grijs),
-    var(--zwart),
-    var(--zwart) /* dubbel zorgt dat de overgang korter is */
+  background-image: linear-gradient(
+    /* Licht vestigd aandacht op de doos met albums */ var(--zwart) 0%,
+    var(--zwart) 20%,
+    var(--donkergrijs) 60%,
+    var(--zwart) 100% /* dubbel zorgt dat de overgang korter is */
   );
   background-repeat: no-repeat;
   @media (width > 30em) {
     /* de gradient moet bij een andere indeling ook op een andere plek zitten */
-    background-image: radial-gradient(
-      farthest-corner at 100% 50%,
-      var(--grijs),
-      var(--zwart),
-      var(--zwart)
+    background-image: linear-gradient(
+      var(--zwart) 0%,
+      var(--zwart) 20%,
+      var(--donkergrijs) 60%,
+      var(--zwart) 100%
     );
     background-repeat: no-repeat;
   }
@@ -67,7 +106,7 @@ body {
   min-height: 100vh; /* zorgen dat het hele scherm gevuld is (dat deed t eerst niet)*/
   display: grid;
   @media (width > 30em) {
-    grid-template-columns: 8fr 10fr;
+    grid-template-columns: 6fr 10fr;
   }
   /* zorgt dat de website uit 2 kolommen bestaat wanneer die groter is dan 30em  */
 }
@@ -77,19 +116,17 @@ body {
 **************************/
 
 header {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   place-items: center; /* tekst in t midden plaatsen */
 
   h1 {
-    text-align: center; /* tekst gecentreerd uitlijnen */
-    margin-top: 10%;
-    margin-bottom: 5%;
-    margin-left: 10%;
-    margin-right: 10%;
+    text-align: left; /* tekst gecentreerd uitlijnen */
+    margin: 10% 10% 1rem 10%;
     /* zorgen dat tekst goed de ruimte krijgt */
     font-family: "mvboli", system-ui;
-    font-weight: 100;
-    font-size: 1em;
+    font-weight: 400;
+    font-size: 1rem;
     line-height: 100%;
     text-shadow:
       1px 1px 2px var(--grijs),
@@ -97,8 +134,28 @@ header {
       0 0 0.2em var(--wit);
     /* 3 kleuren om het shadow effect duidelijker te maken maar het wel leesbaar te houden */
     @media (width > 30em) {
-      font-size: 2em; /* groter lettertype wanneer de website naar 2 kolommen gaat en er meer ruimte is */
+      font-size: 4vw; /* groter lettertype wanneer de website naar 2 kolommen gaat en er meer ruimte is */
+      margin: 10% 10% 2rem 10%;
     }
+  }
+
+  p {
+    @media (width < 30em) {
+      display: none;
+    }
+    text-align: left;
+    margin: 0% 10% 10% 10%;
+    font-family: "Manjari_regular", system-ui;
+    font-size: clamp(0.5rem, 2vw, 1.2rem);
+  }
+
+  #KanYe {
+    text-shadow:
+      0.5px 0.5px 1px var(--grijs),
+      0 0 1em var(--wit),
+      0 0 0.2em var(--wit);
+    font-family: "mvboli", system-ui;
+    font-size: clamp(0.5rem, 1.5vw, 1.2rem);
   }
 }
 
@@ -106,8 +163,92 @@ header {
 * MARK: Footer
 **************************/
 
-/* footer {
-} */
+footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1em;
+  align-items: center;
+
+  form {
+    max-width: 30em;
+    font-family: "Manjari_bold", system-ui;
+    caret-color: goldenrod;
+
+    textarea {
+      field-sizing: content;
+      min-height: 10lh;
+      padding: 1em;
+    }
+
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    fieldset {
+      border: none;
+      padding: 1em;
+      /* background: var(--bg-invalid); */
+      margin-block-end: 1em;
+      /* border: 1px solid var(--highlight-invalid); */
+    }
+
+    legend {
+      background: inherit;
+      width: 100%;
+      margin: 0 -1em;
+      padding: 0.5em 1em 0;
+      font-weight: bold;
+    }
+
+    border: 1px solid var(--wit);
+    input:focus,
+    textarea:focus,
+    button:focus {
+      /* outline: 0.2em solid var(--bg-invalid); */
+      outline-offset: 0.2em;
+    }
+
+    input:valid,
+    textarea:valid {
+      border: 1px solid var(--highlight-valid);
+      input:valid:focus,
+      textarea:valid:focus {
+        outline: 0.2em solid var(--highlight-valid);
+      }
+    }
+
+    button {
+      padding: 0.5em 1em;
+      margin: 0 1.5em 1em;
+      background-color: var(--wit);
+      border: transparent;
+      border-radius: 0.2em;
+      border: 0.2em solid transparent;
+      color: var(--zwart);
+    }
+
+    button:hover {
+      background-color: transparent;
+      border: 0.2em solid var(--wit);
+      color: var(--wit);
+      cursor: pointer;
+    }
+  }
+
+  label {
+    display: grid;
+    gap: 0.25em;
+    margin-block-end: 1em;
+    /* text-shadow: 0.5px 0.5px 0.5px var(--grijs); */
+  }
+
+  label:has(input[type="checkbox"]) {
+    display: flex;
+    align-items: baseline;
+  }
+}
 
 /**************************
 * MARK: Main
@@ -235,7 +376,16 @@ main {
     background-color: transparent;
     border: transparent;
     cursor: pointer;
+    transform-origin: bottom center;
+    transition: 0.2s;
     /* Knoppen onzichtbaar maken zodat alleen het album zichtbaar is en een pointer als cursor */
+  }
+  button:hover {
+    scale: 1.02;
+    rotate: -0.5deg;
+  }
+  li:nth-of-type(2n) button:hover {
+    rotate: 0.5deg;
   }
 
   article {
