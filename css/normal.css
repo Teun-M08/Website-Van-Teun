@@ -43,10 +43,10 @@ html {
     --donkergrijs: rgb(48, 48, 48);
   }
   @media (prefers-color-scheme: light) {
-    --zwart: grey;
+    --zwart: #f8efe1;
     --grijs: white;
     --wit: white;
-    --donkergrijs: white;
+    --donkergrijs: #8d7e66;
   }
   --bg-invalid: lightpink;
   --bg-valid: yellow;
@@ -56,10 +56,10 @@ html {
 }
 html:has([value="light-theme"]:checked) {
   color-scheme: light;
-  --zwart: grey;
+  --zwart: #8d7e66;
   --grijs: white;
   --wit: white;
-  --donkergrijs: white;
+  --donkergrijs: #f8efe1;
 }
 
 html:has([value="dark-theme"]:checked) {
@@ -83,31 +83,52 @@ img {
 }
 
 body {
+  margin: 0;
+  min-width: 10em;
   background-image: linear-gradient(
     /* Licht vestigd aandacht op de doos met albums */ var(--zwart) 0%,
-    var(--zwart) 20%,
-    var(--donkergrijs) 60%,
+    var(--zwart) 0%,
+    var(--donkergrijs) 40%,
     var(--zwart) 100% /* dubbel zorgt dat de overgang korter is */
   );
+
   background-repeat: no-repeat;
+
   @media (width > 30em) {
     /* de gradient moet bij een andere indeling ook op een andere plek zitten */
     background-image: linear-gradient(
       var(--zwart) 0%,
-      var(--zwart) 20%,
-      var(--donkergrijs) 60%,
+      var(--zwart) 0%,
+      var(--donkergrijs) 40%,
       var(--zwart) 100%
     );
     background-repeat: no-repeat;
   }
-  padding-top: 5%;
+
+  @media (width > 30em < 60em) {
+    /* de gradient moet bij een andere indeling ook op een andere plek zitten */
+    background-image: linear-gradient(
+      var(--zwart) 0%,
+      var(--zwart) 0%,
+      var(--donkergrijs) 30%,
+      var(--zwart) 100%
+    );
+    background-repeat: no-repeat;
+  }
+
+  padding-top: 10%;
   padding-bottom: 5%;
   /* voorkomen dat elementen de boven- of onderkant van het scherm raken */
   min-height: 100vh; /* zorgen dat het hele scherm gevuld is (dat deed t eerst niet)*/
   display: grid;
-  @media (width > 30em) {
+
+  @media (width > 50em) {
     grid-template-columns: 6fr 10fr;
   }
+
+  @media (width > 30em) {
+  }
+
   /* zorgt dat de website uit 2 kolommen bestaat wanneer die groter is dan 30em  */
 }
 
@@ -133,20 +154,30 @@ header {
       0 0 1em var(--wit),
       0 0 0.2em var(--wit);
     /* 3 kleuren om het shadow effect duidelijker te maken maar het wel leesbaar te houden */
+
     @media (width > 30em) {
       font-size: 4vw; /* groter lettertype wanneer de website naar 2 kolommen gaat en er meer ruimte is */
-      margin: 10% 10% 2rem 10%;
+      margin: 10% 0% 2rem 0%;
+    }
+
+    @media (width > 50em) {
+      font-size: 4vw; /* groter lettertype wanneer de website naar 2 kolommen gaat en er meer ruimte is */
+      margin: 10% 0% 2rem 10%;
     }
   }
 
   p {
-    @media (width < 30em) {
-      display: none;
-    }
     text-align: left;
-    margin: 0% 10% 10% 10%;
+    align-self: center;
+    margin: 0% 0% 10% 10%;
     font-family: "Manjari_regular", system-ui;
-    font-size: clamp(0.5rem, 2vw, 1.2rem);
+    font-size: clamp(1rem, 2vw, 1.2rem);
+
+    @media (width < 50em) {
+      max-width: 20em;
+      text-align: center;
+      margin: 0% 0% 10% 0%;
+    }
   }
 
   #KanYe {
@@ -155,7 +186,7 @@ header {
       0 0 1em var(--wit),
       0 0 0.2em var(--wit);
     font-family: "mvboli", system-ui;
-    font-size: clamp(0.5rem, 1.5vw, 1.2rem);
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
   }
 }
 
@@ -164,16 +195,23 @@ header {
 **************************/
 
 footer {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  margin-top: 1em;
-  align-items: center;
+  grid-column: -1 / 1;
+  display: grid;
+  margin-top: 10rem;
+  justify-items: center;
 
   form {
-    max-width: 30em;
+    display: grid;
+    width: 100%;
+    max-width: 20em;
     font-family: "Manjari_bold", system-ui;
     caret-color: goldenrod;
+    background-color: var(--donkergrijs);
+    box-shadow: 0px 1px 5px black;
+
+    h2 {
+      justify-self: center;
+    }
 
     textarea {
       field-sizing: content;
@@ -184,25 +222,27 @@ footer {
     input,
     textarea {
       font: inherit;
+      width: 100%;
+      resize: none;
     }
 
     fieldset {
       border: none;
       padding: 1em;
       /* background: var(--bg-invalid); */
-      margin-block-end: 1em;
+      /* margin-block-end: 1em; */
       /* border: 1px solid var(--highlight-invalid); */
     }
 
     legend {
       background: inherit;
       width: 100%;
-      margin: 0 -1em;
-      padding: 0.5em 1em 0;
+      /* margin: 0 -1em; */
+      /* padding: 0.5em 1em 0; */
       font-weight: bold;
     }
 
-    border: 1px solid var(--wit);
+    border: 2px solid var(--wit);
     input:focus,
     textarea:focus,
     button:focus {
@@ -227,6 +267,9 @@ footer {
       border-radius: 0.2em;
       border: 0.2em solid transparent;
       color: var(--zwart);
+      justify-self: center;
+      max-width: 100%;
+      box-shadow: 0px 2px 5px black;
     }
 
     button:hover {
@@ -234,18 +277,30 @@ footer {
       border: 0.2em solid var(--wit);
       color: var(--wit);
       cursor: pointer;
+      box-shadow: none;
     }
   }
 
   label {
     display: grid;
-    gap: 0.25em;
+    /* gap: 0.25em; */
     margin-block-end: 1em;
     /* text-shadow: 0.5px 0.5px 0.5px var(--grijs); */
+    align-items: baseline;
   }
 
-  label:has(input[type="checkbox"]) {
+  footer form label:has(input[type="checkbox"]) {
     display: flex;
+    width: 100%;
+    align-items: baseline;
+    gap: 0.75em;
+    margin-block-end: 1em;
+  }
+
+  footer form label input[type="checkbox"] {
+    width: auto;
+    flex-shrink: 0;
+    margin: 0;
     align-items: baseline;
   }
 }
@@ -259,6 +314,25 @@ main {
   place-items: center;
   /* Alles in het midden zetten */
   margin-top: 3em; /* anders staan de albums over de tekst */
+
+  #light_dark {
+    display: flex;
+    flex-direction: row;
+    position: fixed;
+    top: 1em;
+    right: 1em;
+    gap: 1rem;
+    font-family: "manjari_regular";
+    z-index: 10;
+    backdrop-filter: blur(5px);
+    backdrop-filter: blur(100px);
+    /* background-color: rgba(255, 255, 255, 0.5); */
+    text-shadow: 1px 1px 1px var(--zwart);
+    padding: 0.2em;
+    padding-right: 0.5em;
+    border-radius: 1em;
+    accent-color: var(--wit);
+  }
 
   nav {
     position: absolute;
@@ -371,6 +445,7 @@ main {
     transform: scale(0.8);
     transform-origin: bottom;
     /* La voorkant kleiner maken, maar iets minder dan de albums, want dan is ie net zo groot als de achterkant */
+    box-shadow: 0px 5px 10px black;
   }
   button {
     background-color: transparent;
