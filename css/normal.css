@@ -324,7 +324,6 @@ main {
     gap: 1rem;
     font-family: "manjari_regular";
     z-index: 10;
-    backdrop-filter: blur(5px);
     backdrop-filter: blur(100px);
     /* background-color: rgba(255, 255, 255, 0.5); */
     text-shadow: 1px 1px 1px var(--zwart);
@@ -455,11 +454,14 @@ main {
     transition: 0.2s;
     /* Knoppen onzichtbaar maken zodat alleen het album zichtbaar is en een pointer als cursor */
   }
-  button:hover {
+  button:hover,
+  button:focus {
     scale: 1.02;
     rotate: -0.5deg;
+    outline: none;
   }
-  li:nth-of-type(2n) button:hover {
+  li:nth-of-type(even) button:hover,
+  li:nth-of-type(even) button:focus {
     rotate: 0.5deg;
   }
 
