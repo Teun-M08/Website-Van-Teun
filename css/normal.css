@@ -3,13 +3,6 @@
 **************************/
 
 @font-face {
-  font-family: "mvboli";
-  src: url(../fonts/mvboli.ttf);
-  font-weight: 100;
-  font-style: normal;
-}
-
-@font-face {
   font-family: "Manjari_regular";
   src: url(../fonts/Manjari-Regular.ttf);
   font-weight: 400;
@@ -30,29 +23,58 @@
   font-style: thin;
 }
 
+@font-face {
+  font-family: "Sulphur_regular";
+  src: url(../fonts/SulphurPoint-Regular.ttf);
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Sulphur_bold";
+  src: url(../fonts/SulphurPoint-Bold.ttf);
+  font-weight: 700;
+  font-style: bold;
+}
+
+@font-face {
+  font-family: "Sulphur_light";
+  src: url(../fonts/SulphurPoint-Light.ttf);
+  font-weight: 100;
+  font-style: thin;
+}
+
 /**************************
 * MARK: Custom properties
 **************************/
 
+::selection {
+  background-color: goldenrod;
+}
+
 html {
   color-scheme: dark light;
   @media (prefers-color-scheme: dark) {
-    --zwart: black;
-    --grijs: gray;
+    --zwart: rgb(33, 33, 33);
     --wit: white;
-    --donkergrijs: rgb(48, 48, 48);
+    --donkergrijs: rgb(66, 66, 66);
+    --form: var(--donkergrijs);
+    --tekst: #f8efe1;
   }
   @media (prefers-color-scheme: light) {
     --zwart: #f8efe1;
-    --grijs: white;
     --wit: white;
     --donkergrijs: #8d7e66;
+    --form: #8d7e66;
+    --tekst: rgb(33 33 33);
   }
-  --bg-invalid: lightpink;
-  --bg-valid: yellow;
+
+  /* kleur varianten aanduiden voor zowel light als dark mode */
+
   --highlight-valid: green;
   --highlight-invalid: deeppink;
-  /* kleur varianten aanduiden voor zowel light als dark mode */
+
+  /* kleur varianten aanduiden voor de form */
 }
 html:has([value="light-theme"]:checked) {
   color-scheme: light;
@@ -60,14 +82,21 @@ html:has([value="light-theme"]:checked) {
   --grijs: white;
   --wit: white;
   --donkergrijs: #f8efe1;
+  --form: #8d7e66;
+  --tekst: rgb(33 33 33);
 }
 
 html:has([value="dark-theme"]:checked) {
   color-scheme: dark;
-  --zwart: black;
+  --zwart: rgb(33 33 33);
   --grijs: gray;
   --wit: white;
+  --form: var(--donkergrijs);
+  --tekst: #f8efe1;
 }
+
+/* kleur varianten aanduiden voor light en dark mode via de knoppen */
+
 /**************************
 * MARK: Algemene Styling
 **************************/
@@ -85,51 +114,23 @@ img {
 body {
   margin: 0;
   min-width: 10em;
-  background-image: linear-gradient(
-    /* Licht vestigd aandacht op de doos met albums */ var(--zwart) 0%,
-    var(--zwart) 0%,
-    var(--donkergrijs) 40%,
-    var(--zwart) 100% /* dubbel zorgt dat de overgang korter is */
-  );
-
-  background-repeat: no-repeat;
-
-  @media (width > 30em) {
-    /* de gradient moet bij een andere indeling ook op een andere plek zitten */
-    background-image: linear-gradient(
-      var(--zwart) 0%,
-      var(--zwart) 0%,
-      var(--donkergrijs) 40%,
-      var(--zwart) 100%
-    );
-    background-repeat: no-repeat;
-  }
-
-  @media (width > 30em < 60em) {
-    /* de gradient moet bij een andere indeling ook op een andere plek zitten */
-    background-image: linear-gradient(
-      var(--zwart) 0%,
-      var(--zwart) 0%,
-      var(--donkergrijs) 30%,
-      var(--zwart) 100%
-    );
-    background-repeat: no-repeat;
-  }
-
   padding-top: 10%;
   padding-bottom: 5%;
   /* voorkomen dat elementen de boven- of onderkant van het scherm raken */
-  min-height: 100vh; /* zorgen dat het hele scherm gevuld is (dat deed t eerst niet)*/
-  display: grid;
 
+  background-image: linear-gradient(
+    var(--zwart) 0%,
+    var(--zwart) 0%,
+    var(--donkergrijs) 40%,
+    var(--zwart) 100%
+      /*gradient is bovenin (verder terug naar achter) donkerder en naar voren lichter. dit geeft het effect dat de la naar voren komt*/
+  );
+
+  display: grid;
   @media (width > 50em) {
     grid-template-columns: 6fr 10fr;
   }
-
-  @media (width > 30em) {
-  }
-
-  /* zorgt dat de website uit 2 kolommen bestaat wanneer die groter is dan 30em  */
+  /* zorgt dat de website uit 2 kolommen bestaat wanneer die groter is dan 50em  */
 }
 
 /**************************
@@ -138,30 +139,36 @@ body {
 
 header {
   display: flex;
-  flex-direction: column;
+  flex-direction: column; /*alles in een kolom naar beneden plaatsen*/
   place-items: center; /* tekst in t midden plaatsen */
 
   h1 {
-    text-align: left; /* tekst gecentreerd uitlijnen */
+    text-align: left;
+    /* tekst gecentreerd uitlijnen */
     margin: 10% 10% 1rem 10%;
     /* zorgen dat tekst goed de ruimte krijgt */
-    font-family: "mvboli", system-ui;
-    font-weight: 400;
+    font-family: "Sulphur_bold", system-ui;
+    font-weight: bold;
     font-size: 1rem;
     line-height: 100%;
-    text-shadow:
+    /* zorgt dat tekst op een lijn blijft */
+    color: var(--tekst);
+
+    /* text-shadow:
       1px 1px 2px var(--grijs),
       0 0 1em var(--wit),
-      0 0 0.2em var(--wit);
+      0 0 0.2em var(--wit); */
     /* 3 kleuren om het shadow effect duidelijker te maken maar het wel leesbaar te houden */
 
     @media (width > 30em) {
-      font-size: 4vw; /* groter lettertype wanneer de website naar 2 kolommen gaat en er meer ruimte is */
+      font-size: 4vw;
+      /* zorgen dat de tekst mee scaled wanneer het scherm wijder is dan 30 */
       margin: 10% 0% 2rem 0%;
     }
 
     @media (width > 50em) {
-      font-size: 4vw; /* groter lettertype wanneer de website naar 2 kolommen gaat en er meer ruimte is */
+      font-size: 4vw;
+      /* zorgen dat de tekst mee scaled wanneer het scherm wijder is dan 50 */
       margin: 10% 0% 2rem 10%;
     }
   }
@@ -170,23 +177,19 @@ header {
     text-align: left;
     align-self: center;
     margin: 0% 0% 10% 10%;
-    font-family: "Manjari_regular", system-ui;
+    font-family: "Manjari_bold", system-ui;
     font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--tekst);
 
     @media (width < 50em) {
-      max-width: 20em;
+      max-width: 22em;
       text-align: center;
       margin: 0% 0% 10% 0%;
     }
   }
 
   #KanYe {
-    text-shadow:
-      0.5px 0.5px 1px var(--grijs),
-      0 0 1em var(--wit),
-      0 0 0.2em var(--wit);
-    font-family: "mvboli", system-ui;
-    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    font-weight: bold;
   }
 }
 
@@ -196,9 +199,11 @@ header {
 
 footer {
   grid-column: -1 / 1;
+  /* met hulp van hulpstudent heb ik dit gedaan zodat de footer gecentreerd is en mijn grid layout negeert */
   display: grid;
   margin-top: 10rem;
   justify-items: center;
+  color: var(--tekst);
 
   form {
     display: grid;
@@ -206,7 +211,7 @@ footer {
     max-width: 20em;
     font-family: "Manjari_bold", system-ui;
     caret-color: goldenrod;
-    background-color: var(--donkergrijs);
+    background-color: var(--form);
     box-shadow: 0px 1px 5px black;
 
     h2 {
@@ -229,16 +234,11 @@ footer {
     fieldset {
       border: none;
       padding: 1em;
-      /* background: var(--bg-invalid); */
-      /* margin-block-end: 1em; */
-      /* border: 1px solid var(--highlight-invalid); */
     }
 
     legend {
       background: inherit;
       width: 100%;
-      /* margin: 0 -1em; */
-      /* padding: 0.5em 1em 0; */
       font-weight: bold;
     }
 
@@ -246,7 +246,7 @@ footer {
     input:focus,
     textarea:focus,
     button:focus {
-      /* outline: 0.2em solid var(--bg-invalid); */
+      outline: 0.2em solid var(--tekst);
       outline-offset: 0.2em;
     }
 
@@ -266,7 +266,7 @@ footer {
       border: transparent;
       border-radius: 0.2em;
       border: 0.2em solid transparent;
-      color: var(--zwart);
+      color: black;
       justify-self: center;
       max-width: 100%;
       box-shadow: 0px 2px 5px black;
@@ -283,9 +283,8 @@ footer {
 
   label {
     display: grid;
-    /* gap: 0.25em; */
+    gap: 0.25em;
     margin-block-end: 1em;
-    /* text-shadow: 0.5px 0.5px 0.5px var(--grijs); */
     align-items: baseline;
   }
 
@@ -325,12 +324,29 @@ main {
     font-family: "manjari_regular";
     z-index: 10;
     backdrop-filter: blur(100px);
-    /* background-color: rgba(255, 255, 255, 0.5); */
     text-shadow: 1px 1px 1px var(--zwart);
     padding: 0.2em;
     padding-right: 0.5em;
     border-radius: 1em;
     accent-color: var(--wit);
+  }
+
+  #auto:hover,
+  #auto:focus {
+    cursor: pointer;
+    color: goldenrod;
+  }
+
+  #light:hover,
+  #light:focus {
+    cursor: pointer;
+    color: goldenrod;
+  }
+
+  #dark:hover,
+  #dark:focus {
+    cursor: pointer;
+    color: goldenrod;
   }
 
   nav {
@@ -446,23 +462,29 @@ main {
     /* La voorkant kleiner maken, maar iets minder dan de albums, want dan is ie net zo groot als de achterkant */
     box-shadow: 0px 5px 10px black;
   }
+
   button {
     background-color: transparent;
     border: transparent;
     cursor: pointer;
     transform-origin: bottom center;
-    transition: 0.2s;
+    transition: 0.2s; /* animatie duur */
     /* Knoppen onzichtbaar maken zodat alleen het album zichtbaar is en een pointer als cursor */
   }
   button:hover,
   button:focus {
-    scale: 1.02;
-    rotate: -0.5deg;
-    outline: none;
+    @media (prefers-reduced-motion: no-preference) {
+      scale: 1.02;
+      rotate: -0.5deg;
+      /* hover en focus animatie */
+      outline: none;
+    }
   }
+
   li:nth-of-type(even) button:hover,
   li:nth-of-type(even) button:focus {
     rotate: 0.5deg;
+    /* hover en focus animatie voor elke even child voor om en om effect */
   }
 
   article {
