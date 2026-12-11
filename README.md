@@ -1,12 +1,98 @@
+10-12-2026
+Nog harder aan de bak
+--
+Ik was het niet eens met de kleuren en de typografie van mijn website. Mattijs had me eerder wat tips gegeven over kleur en dat heb ik toegepast op mijn website. En wat ben ik blij dat ik dat gedaan heb. Het ziet er veel netter uit. Ook heeft de nieuwe typografie geholpen. Alles ziet er strakker en professioneler uit.
+
+![Dark_mode_pagina](readme-images/Dark_mode_nieuw.png)
+![Light_mode_pagina](readme-images/Light_mode_nieuw.png)
+
+Ik heb daarna:
+
+- gezorgd dat alles een focus had.
+- geoefend met mijn screenreader.
+- mijn code opgeruimd.
+- een doorklikpagina toegevoegd.
+- de lang tag toegevoegd om de reader engels te laten praten voor stukjes.
+- aria labels toegevoegd voor verduidelijking bij sommige interactieve elementen.
+
+Opruimen:
+![Stuk_code_dat_weg_kon](readme-images/Code_opruimen.png)
+
+9-12-2026
+Hard aan de bak
+--
+Na een paar tips van Sanne aan het begin van de les ben ik heel erg hard gaan werken aan mijn website. Ik liep een beetje achter voor het eerst sinds dit blok en ik merkte gelijk dat alles veel lastiger was te volgen en mijn motivatie daalde. Ik moest dus vandaag echt goed aan de slag. Ik heb amper screenshots gemaakt van de veranderingen zelf maar een samenvatting maken kan ik wel:
+
+- Opvul tekst toegevoegd zodat het scherm niet zo leeg is als ie wijd is.
+- De gradient linear gemaakt voor diepte.
+- Begin gemaakt aan het opmaken van het formulier. Ik had hierbij hulp nodig van de hulpstudenten omdat het formulier niet in het midden kwam (dit was uiteindelijk omdat de footer in de grid van de body stond).
+- Light/darkmode rechts bovenin zetten via position fixed.
+
+![Opvul_tekst](readme-images/Opvul_tekst.png)
+![begin_formulier](readme-images/Begin_formulier.png)
+
+In de extra les ben ik hier verder mee gegaan:
+
+- Ik heb de light/darkmode nu ook opgemaakt.
+- formulier opmaak afgemaakt.
+- Wijdte van media tag aangepast om langer 1 kolom te houden zodat de platen niet te klein zijn. 2 kolommen nu vanaf 50em ipv 30em.
+- Sanne heeft geholpen met de focus voor de animaties die niet werkte.
+
+![Opmaak_light/dark](readme-images/Opmaak_light_dark.png)
+![Opmaak_formulier](readme-images/Opmaak_formulier.png)
+
+8-12-2026
+Deepdive toegankelijkheid
+--
+In het practicum hebben we geoefend met contrast, focus en het correct benoemen van html elementen. Dit ging me allemaal goed af. Ik heb erg mijn best gedaan op de website zo lelijk mogelijk maken.
+
+![Toegankelijkheid_deepdive](readme-images/Toegankelijkheid_deepdive.png)
+
 7-12-2026
-lang=en bij de album covers en kijken hoe het per woord gaat ipv per letter
+Bi-weekly en toegankelijkheid
+--
+Aantekeningen:
+
+lang=en bij de album covers en kijken hoe het per woord gaat ipv per letter.
+
+Bij de weekly geek hebben we gediscuseerd over invloed van de wet op het internet. Ons groepje had t over vrijheid bij bescherming tegen desinformatie
+
+![Bi-weekly2](readme-images/Bi-weekly2.jpg)
+![Bi-weekly2_2](readme-images/Bi-weekly2_2.jpg)
+
+Ook heb ik mijn website gecheckt op toegankelijkheid. Dingen die opvielen waren dat veel engelse woorden raar nederlands uitgesproken werden. Ook werkten mijn animaties niet bij de focus state. Voor de rest had ik vooral nog veel moeite met de screenreader. Ik heb helaas geen tijd gehad voor de A11y test.
 
 4-12-2026
-Grid-auto-rows:5vw; bijvoorbeeld zorgt dat dingen mee schalen met de breedte van het scherm als die veranderd maar niet de hoogte. 5vh schaalt mee met de hoogte en niet de breedte. 5em schaalt met met beide mee.
+Testen en position dialogs
+--
+
+Aantekeningen:
+
+Grid-auto-rows: 5vw; bijvoorbeeld zorgt dat dingen mee schalen met de breedte van het scherm als die veranderd maar niet de hoogte. 5vh schaalt mee met de hoogte en niet de breedte. 5em schaalt met met beide mee.
+
+We hebben met een online test onze html getest en daar kwam uit dat ik spaties had in de namen van mijn afbeeldingen wat niet mocht. Dat heb ik aangepast. Ook heeft Vasilis mij geholpen met het toevoegen van animaties bij het hoveren over de platen. Ze gaan een beetje omhoog en draaien de kant waar het label zit een klein beetje omhoog.
+
+![W3C_test](readme-images/W3C_test.png)
+
+Checkout
+
+- Wat is HTML validatie, waarom is het belangrijk en hoe heb je dat vandaag uitgevoerd? Je kan daaraan zien of de webiste volledig functioneel is en volgens de regels. Het is daarom handig om het optijd te checken zodat niet alles blijft opstapelen.
+- Welke dingen vielen je op? Ik mocht geen spaties gebruiken in namen van bestanden.
+- Welke feedback heb je ontvangen tijdens het gesprek met je docenten? Feedback van Barbara: maak een doorklikpagina, voeg tekst toe voor meer opvulling, maak je gradient linear ipv radial voor diepte en ga je formulier vormgeven.
+
+Met de deepdive hebben we het gehad over position dialogs waarmee we elementen vrij kunnen verplaatsen over onze website. Dit ging ook erg goed.
+
+![Code_position](readme-images/Code_position_dialog.png)
+![Position_dialog](readme-images/Position_dialog.png)
 
 2-12-2026
-Deceptive design, beperkingen en responsive grid
+Beperkingen en responsive grid
 --
+We hebben uitleg gehad over beperkingen en het gebruik van een screenreader. Dat was best even taai.
+
+![Aantekeingen_beperkingen](readme-images/Aantekeningen_toegankelijkheid.jpg)
+
+Voor de grids heb ik helaas niet veel te laten zien want mn codepens zijn niet opgeslagen, maar het hield in dat we telkens grid layout moesten aapassen aan de wijdte van het scherm. Dat ging me best prima af.
 
 30-11-2026
 Formulier
