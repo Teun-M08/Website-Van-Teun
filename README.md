@@ -1,3 +1,54 @@
+13-12-2026
+feedback verwerken
+--
+Ik ben begonnen met het oplossen van de aanvinkvakjes die in het mdden zaten en niet links konden om een of andere reden. Zowel de vakjes als mijn invulvelden werden gestyled door dezelfde label tag. Hierdoor zaten de vakjes in een grid en die maakte het heel raar. Ik heb nu zowel de invulvelden als de aanvinkvakjes een eigen id gegeven en ze op die manier apart gestyled waardoor het nu klopt.
+
+![Formulier_correct_uitlijnen](readme-images/Formulier_vakjes_links.png)
+
+Daarna ben ik bezig geweest met de tekst links uitlijnen. Dit heb ik gedaan door de elementen in de header (mijn h1 en p) te alignen op de baseline ipv center. Vervolgens heb ik een margin toegevoegd (alleen wanneer scherm < 50 em is) die zowel links als rechts 25% in neemt. Dit zorgt dat de tekst in het midden zit en dat ook blijft als ik mn scherm smaller of breder maak. Als laatst heb ik voor de h1 en de p een clamp font-size toegevoegd zodat hij mee schaalt wanneer het scherm anders wordt.
+
+![Tekst_links](readme-images/Tekst_links.png)
+
+Na dat heb ik de random website knop snel aangepast door hem in display flex, column row te zetten en daarbij de a en h2 op te maken.
+
+![Random_website_knop](readme-images/Random_website_knop.png)
+
+tot slot heb ik nog wat testen gedaan:
+
+W3C validator:
+
+- Error: ik mag geen aria tags gebruiken in labels. Dit had ik gedaan om de invul velden duidelijker uit te leggen maar dit moet ik dus helaas weghalen. Ik had aria labels op bij mijn form invul velden en mij de light/dark mode knoppen.
+- Warning: Mijn article bevat geen heading volgens de validator (de bak met albums). Dit komt omdat ik alleen afbeeldingen gebruik en geen tekst om headings op te gebruiken. Hier kan ik dus niks aan veranderen.
+- Hint: Volgens de validator kon ik alle / bij sluittags weghalen omdat dat niet meer hoeft in moderne html maar die laat ik lekker staan allemaal.
+
+![Aria_labels_formulier](readme-images/Aria_label_form.png)
+![Aria_labels_light/dark](readme-images/Aria_label_light_dark.png)
+
+Screen-reader en toetsenbord:
+Dit werkt prima. Alles is te bereiken en wordt voorgelezen. Helaas niet meer zo duidelijk als dat het was (in mijn mening) nu de aria labels weg zijn.
+
+WCAG checklist:
+
+- Ik heb nog horizontal scrolling wanneer het scherm te klein wordt. Ook op de telefoon heb je het een heel klein beetje maar als je een heel klein beetje uitzoomt is het weg en past alles gewoon. Ik weet nog niet hoe ik dit probleem verhelp met code.
+- Het aanklikken van de albums is nog wel lastig op mobile. Hier hebben we het over gehad in het evaluatie gesprek. Ik ga ideeën bedenken hoe ik dat anders zou kunnen doen.
+- Ik heb niet het a element gebruikt voor de link naar de doorklikpagina's, maar ik ben zelf van mening dat het de albums eerder knoppen zijn dan links.
+- Ik heb geen skip link maar daar hebben we het over gehad in het evaluatie gesprek en voor mijn website is een skiplink niet heel relevant, omdat er geen groot menu is boven in mn scherm waar je helemaal doorheen moet. Je bent zowat gelijk op de content.
+- Mijn album link/knoppen geven niet perse letterlijk aan dat ze de gebruiker naar een nieuwe pagina doorsturen maar ik zou niet weten hoe ik dat wel zou moeten doen.
+
+11-12-2026
+Sprint evaluatie
+--
+Ik had een gesprek met Barbara en een hulp student die mn code checkte. We hebben het gehad over de verandering van het uiterlijk van mijn website (nieuwe kleur en typografie) en wat ik van plan ben te gaan maken op mijn doorklikpagina (uitleg over desbetreffende album met opmaak van het gevoel dat het album geeft). Dit was de feedback van het gesprek:
+
+- Tekst eventueel links uitlijnen ipv in het midden.
+- Denk na over de toegankelijk van het hover effect. Weet je nog wat geselcteerd is nadat je wegkijkt? Is het mogelijk voor mensen met slechte motoriek? Het daadwerkelijk veranderen is niet verplicht maar laat zien dat je er over na gedacht heb.
+- Maak het random tuintje gedeelte op.
+- Zoek uit waarom de aanvinkvakjes niet links uitlijnen en fix het.
+- maak de testen die we moesten doen van deze sprint.
+
+Zelfevalatie formulier:
+![Zelf_evaluatie_sprint_2](readme-images/Zelfevaluatie_sprint2.jpg)
+
 10-12-2026
 Nog harder aan de bak
 --

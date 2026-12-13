@@ -19,7 +19,10 @@
 
   <body>
     <header>
-      <h1>Kies een album om te ontdekken</h1>
+      <h1>
+        Kies een album <br />
+        om te ontdekken
+      </h1>
 
       <p>
         16 albums die met kleurrijke producties, zang en
@@ -37,7 +40,7 @@
 
     <main>
       <form id="light_dark" aria-label="Kies een kleurenthema">
-        <label id="auto" aria-label="Automatisch aanpassen"
+        <label id="auto"
           ><input
             type="radio"
             name="theme"
@@ -45,10 +48,10 @@
             checked
           />auto</label
         >
-        <label id="light" aria-label="Licht kleurenthema"
+        <label id="light"
           ><input type="radio" name="theme" value="light-theme" /> licht</label
         >
-        <label id="dark" aria-label="Donker kleurenthema"
+        <label id="dark"
           ><input type="radio" name="theme" value="dark-theme" /> donker</label
         >
       </form>
@@ -225,19 +228,13 @@
         />
         <h2>Feedback</h2>
 
-        <fieldset>
-          <label aria-label="Vul hier uw naam in"
-            >Naam<input type="text" name="name" required
-          /></label>
-          <label aria-label="Vul hier uw email in"
-            >Email<input type="email" name="email" required
-          /></label>
-          <label aria-label="Vul hier uw feedback in"
-            >Feedback<textarea name="message" required></textarea>
-          </label>
+        <fieldset id="invulveld">
+          <label>Naam<input type="text" name="name" required /></label>
+          <label>Email<input type="email" name="email" required /></label>
+          <label>Feedback<textarea name="message" required></textarea></label>
         </fieldset>
 
-        <fieldset>
+        <fieldset id="voorwaarden">
           <label>
             <input type="checkbox" />
             Ik ga er mee akkoord dat je al mijn gegevens deelt met wie je ook

@@ -113,7 +113,6 @@ img {
 
 body {
   margin: 0;
-  min-width: 10em;
   padding-top: 10%;
   padding-bottom: 5%;
   /* voorkomen dat elementen de boven- of onderkant van het scherm raken */
@@ -140,16 +139,22 @@ body {
 header {
   display: flex;
   flex-direction: column; /*alles in een kolom naar beneden plaatsen*/
-  place-items: center; /* tekst in t midden plaatsen */
+  place-items: baseline; /* tekst in t midden plaatsen */
+
+  @media (width < 50em) {
+    min-width: 50%;
+    max-width: 50%;
+    margin: 0 25% 3rem 25%;
+  }
 
   h1 {
     text-align: left;
     /* tekst gecentreerd uitlijnen */
-    margin: 10% 10% 1rem 10%;
+    margin: 10% 0% 1rem 0%;
     /* zorgen dat tekst goed de ruimte krijgt */
     font-family: "Sulphur_bold", system-ui;
     font-weight: bold;
-    font-size: 1rem;
+    font-size: clamp(1.5em, -1.5rem + 8vw, 2em);
     line-height: 100%;
     /* zorgt dat tekst op een lijn blijft */
     color: var(--tekst);
@@ -158,13 +163,6 @@ header {
       1px 1px 2px var(--grijs),
       0 0 1em var(--wit),
       0 0 0.2em var(--wit); */
-    /* 3 kleuren om het shadow effect duidelijker te maken maar het wel leesbaar te houden */
-
-    @media (width > 30em) {
-      font-size: 4vw;
-      /* zorgen dat de tekst mee scaled wanneer het scherm wijder is dan 30 */
-      margin: 10% 0% 2rem 0%;
-    }
 
     @media (width > 50em) {
       font-size: 4vw;
@@ -175,21 +173,23 @@ header {
 
   p {
     text-align: left;
-    align-self: center;
+    /* align-self: center; */
     margin: 0% 0% 10% 10%;
     font-family: "Manjari_bold", system-ui;
     font-size: clamp(1rem, 2vw, 1.2rem);
     color: var(--tekst);
 
     @media (width < 50em) {
-      max-width: 22em;
-      text-align: center;
       margin: 0% 0% 10% 0%;
+    }
+
+    @media (width < 50em) {
+      font-size: clamp(1em, -1rem + 5vw, 1.3em);
     }
   }
 
   #KanYe {
-    font-weight: bold;
+    font-style: italic;
   }
 }
 
@@ -207,7 +207,6 @@ footer {
 
   form {
     display: grid;
-    width: 100%;
     max-width: 20em;
     font-family: "Manjari_bold", system-ui;
     caret-color: goldenrod;
@@ -221,13 +220,11 @@ footer {
     textarea {
       field-sizing: content;
       min-height: 10lh;
-      padding: 1em;
     }
 
     input,
     textarea {
       font: inherit;
-      width: 100%;
       resize: none;
     }
 
@@ -238,16 +235,15 @@ footer {
 
     legend {
       background: inherit;
-      width: 100%;
       font-weight: bold;
     }
 
     border: 2px solid var(--wit);
+
     input:focus,
     textarea:focus,
     button:focus {
       outline: 0.2em solid var(--tekst);
-      outline-offset: 0.2em;
     }
 
     input:valid,
@@ -281,11 +277,10 @@ footer {
     }
   }
 
-  label {
+  #invulveld label {
     display: grid;
     gap: 0.25em;
     margin-block-end: 1em;
-    align-items: baseline;
   }
 
   footer form label:has(input[type="checkbox"]) {
@@ -301,6 +296,48 @@ footer {
     flex-shrink: 0;
     margin: 0;
     align-items: baseline;
+  }
+
+  #voorwaarden {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    margin-bottom: 1em;
+  }
+
+  .webring {
+    display: flex;
+    flex-direction: row;
+    margin-top: 5em;
+    align-self: baseline;
+    gap: 5em;
+  }
+
+  .webring a {
+    padding: 0.5em 1em;
+    margin: 0 1.5em 1em;
+    background-color: var(--wit);
+    border: transparent;
+    border-radius: 0.2em;
+    border: 0.2em solid transparent;
+    color: black;
+    justify-self: center;
+    max-width: 100%;
+    box-shadow: 0px 2px 5px black;
+    font-family: "Manjari_bold";
+    text-decoration-line: none;
+  }
+
+  .webring a:hover {
+    background-color: transparent;
+    border: 0.2em solid var(--wit);
+    color: var(--wit);
+    cursor: pointer;
+    box-shadow: none;
+  }
+
+  .webring h2 {
+    font-family: "Manjari_bold";
   }
 }
 
