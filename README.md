@@ -1,3 +1,78 @@
+15-12-2026
+Typografie oefeningen en retrospect
+--
+In de deepdive hebben we nog extra geoefend met de typografie opdrachtjes van sprint 0. Ik heb er nog 2 gedaan die me misschien wel interessant leken om te gebruiken bij de muziek opdracht.
+
+Rood VS blauw, handig voor diagonale opmaak
+![Oefening_rood_VS_blauw](readme-images/Typografie_oefening_roodblauw.png)
+
+Chess, handig voor gelaagde opmaak
+![Oefening_chess](readme-images/Typografie_oefening_chess.png)
+
+Ook heb ik mijn retrospect nog afgemaakt van afgelopen vrijdag want die had ik nog niet gedaan.
+
+Rondje: sneeuwpop, zon, gezicht.
+
+Vierkant: huis, schilderij, rubiks kubus.
+
+Driehoek: sandwich, golf vlag, zeilboot.
+![Retrospect_opwarmen](readme-images/Retrospect2_opwarmen.jpg)
+
+Lettertypen: los, aan elkaar, vierkant.
+
+Webdisgn: potloot en muis in een.
+
+Privacy: slotje in vorm van schild met vingerafdruk.
+
+![Retrospect_lettertype_en_iconen](readme-images/Retrospect2_Lettertypen_en_iconen.jpg)
+
+Afnemende stijging komend van vorig blok. Na het uitvogelen van hoe ik het wilde maken begon ik achter te lopen door vermoeidheid (en door vermoeidheid minder motivatie). Daarna heb ik mezelf wel redelijk herpakt.
+![Retrospect_grafiek](readme-images/Retrospect2_grafiek.jpg)
+
+Scene van Cars als metafoor: in de film rijdt de vrachtwagen heel vermoeid op de weg en valt bijna in slaap (ik door vermoeidheid). 4 gepimpte auto's halen de vrachtwagen in en gaan een beetje met hem sollen (website afmaken, code, read-me bijhouden en alle feedback verwerken die mij beginnen in te halen waardoor ik achter lig).
+
+De titel luidt: Vermoeid op weg.
+![Retrospect_metafoor](readme-images/Retrospect2_metafoor.jpg)
+
+14-12-2026
+Typografie
+--
+We moeten een stukje van een lied visualiseren met behulp van typgrafie. Het stukje aan lyrics maak je dus op aan de hand van hoe het klinkt. Dit past goed bij mijn eigen idee (gevoel van album viualiseren). Ik heb toestemming gekregen om een liedje van Kanye West te gebruiken omdat mijn hele website daar over gaat.
+
+Lied: No More Parties In LA
+
+Lyrics:
+
+Get money, money, money, money (all for the chance)
+
+Big, big money, money, money, money (to be a star, nowhere seems to be too far)
+
+And as far as real friends, tell all my cousins I love 'em
+
+Even the one that stole the laptop, you dirty motherfucker
+
+I just keep on lovin' you, baby
+
+And there's no one else I know who can take your place
+
+please, no more parties in LA (shake that body, body that party)
+
+Please, baby, no more parties in LA, uh (shake that body, body that party)
+
+We moesten een stuk met veel variatie doen. Dit fragment uit 8 regels bestaat uit 4 comleet anders klinkende stukjes (telkens 2 regels die bij elkaar horen). Binnen die stukjes is ook genoeg te doen met de typografie. Ik vond dit stuk dus echt heel erg cool voor deze opdracht.
+
+schetsen:
+![.](readme-images/)
+![.](readme-images/)
+![.](readme-images/)
+![.](readme-images/)
+![.](readme-images/)
+![.](readme-images/)
+![.](readme-images/)
+![.](readme-images/)
+![.](readme-images/)
+![.](readme-images/)
+
 13-12-2026
 feedback verwerken
 --
@@ -21,8 +96,9 @@ W3C validator:
 - Warning: Mijn article bevat geen heading volgens de validator (de bak met albums). Dit komt omdat ik alleen afbeeldingen gebruik en geen tekst om headings op te gebruiken. Hier kan ik dus niks aan veranderen.
 - Hint: Volgens de validator kon ik alle / bij sluittags weghalen omdat dat niet meer hoeft in moderne html maar die laat ik lekker staan allemaal.
 
-![Aria_labels_formulier](readme-images/Aria_label_form.png)
-![Aria_labels_light/dark](readme-images/Aria_label_light_dark.png)
+De aria labels die ik nu weggehaald heb:
+![Aria_labels_formulier](readme-images/Aria_labels_formulier.png)
+![Aria_labels_light/dark](readme-images/Aria_labels_light_dark.png)
 
 Screen-reader en toetsenbord:
 Dit werkt prima. Alles is te bereiken en wordt voorgelezen. Helaas niet meer zo duidelijk als dat het was (in mijn mening) nu de aria labels weg zijn.
